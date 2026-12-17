@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Holiday Pop-Culture & Wordplay Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #6e2321;
+      --burgundy-dark: #4f1614;
+      --olive: #4c5a37;
+      --pine: #1d4a2f;
+      --pine-hover: #143622;
+      --cream: #f8f3e6;
+      --kraft: #d9c29c;
+      --gold: #d4a34a;
+      --crimson: #8f2321;
+      --ink: #2c1e1a;
+      --correct: #2e6b3f;
+      --wrong: #a62b26;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      background-color: var(--burgundy);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(76, 90, 55, 0.55) 0px,
+          rgba(76, 90, 55, 0.55) 48px,
+          transparent 48px,
+          transparent 96px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(76, 90, 55, 0.55) 0px,
+          rgba(76, 90, 55, 0.55) 48px,
+          transparent 48px,
+          transparent 96px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          transparent 0px,
+          transparent 46px,
+          rgba(248, 243, 230, 0.16) 46px,
+          rgba(248, 243, 230, 0.16) 48px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent 0px,
+          transparent 46px,
+          rgba(248, 243, 230, 0.16) 46px,
+          rgba(248, 243, 230, 0.16) 48px
+        );
+    }
+
+    #snow-canvas, #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    #confetti-canvas { z-index: 10; }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 980px;
+      background: var(--cream);
+      border-radius: 18px;
+      padding: 40px 44px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(143, 35, 33, 0.15);
+      background-image:
+        radial-gradient(rgba(143, 35, 33, 0.04) 1px, transparent 1px),
+        radial-gradient(rgba(76, 90, 55, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .corner-snow {
+      position: absolute;
+      font-size: 46px;
+      color: rgba(143, 35, 33, 0.09);
+      user-select: none;
+      pointer-events: none;
+    }
+    .corner-tl { top: 14px; left: 18px; }
+    .corner-tr { top: 14px; right: 18px; }
+    .corner-bl { bottom: 14px; left: 18px; }
+    .corner-br { bottom: 14px; right: 18px; }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sound-btn {
+      background: transparent;
+      border: 2px solid var(--pine);
+      color: var(--pine);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sound-btn:hover {
+      background: var(--pine);
+      color: var(--cream);
+    }
+
+    .script-accent {
+      font-family: 'Caveat', cursive;
+      font-size: 32px;
+      color: var(--olive);
+      line-height: 1.1;
+    }
+
+    h1.title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(42px, 6vw, 68px);
+      color: var(--crimson);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 1.02;
+      margin: 8px 0 12px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: #4f3a32;
+      max-width: 680px;
+      margin: 0 auto 28px;
+      line-height: 1.5;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .ornaments {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 18px;
+      font-size: 40px;
+    }
+    .ornament {
+      display: inline-block;
+      transform-origin: top center;
+      animation: sway 3.4s ease-in-out infinite;
+    }
+    .ornament:nth-child(2) { animation-delay: 0.6s; }
+    .ornament:nth-child(3) { animation-delay: 1.2s; }
+    .ornament:nth-child(4) { animation-delay: 1.8s; }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin: 24px 0 28px;
+    }
+
+    .mode-btn {
+      background: #fffdf7;
+      border: 2px solid var(--crimson);
+      color: var(--crimson);
+      border-radius: 14px;
+      padding: 16px 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Oswald', sans-serif;
+      font-size: 21px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .mode-btn span {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      text-transform: none;
+      font-weight: 600;
+      color: #5c463e;
+      margin-top: 4px;
+    }
+    .mode-btn:hover, .mode-btn.selected {
+      background: var(--crimson);
+      color: var(--cream);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(143, 35, 33, 0.28);
+    }
+    .mode-btn:hover span, .mode-btn.selected span {
+      color: #f6e7c8;
+    }
+
+    .mode-btn.expert {
+      border-color: var(--gold);
+      color: #6b4b08;
+    }
+    .mode-btn.expert:hover, .mode-btn.expert.selected {
+      background: #7c580e;
+      color: #fff;
+      border-color: #7c580e;
+    }
+
+    .pill-btn {
+      background: var(--pine);
+      color: var(--cream);
+      border: none;
+      border-radius: 999px;
+      padding: 15px 40px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 8px 20px rgba(29, 74, 47, 0.35);
+    }
+    .pill-btn:hover {
+      background: var(--pine-hover);
+      transform: translateY(-2px);
+    }
+    .pill-btn.secondary {
+      background: var(--crimson);
+      box-shadow: 0 8px 20px rgba(143, 35, 33, 0.3);
+    }
+    .pill-btn.secondary:hover {
+      background: var(--burgundy-dark);
+    }
+
+    .stars-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .star-dot {
+      font-size: 18px;
+      color: rgba(143, 35, 33, 0.22);
+      transition: transform 0.25s, color 0.25s;
+    }
+    .star-dot.active { color: var(--gold); transform: scale(1.25); }
+    .star-dot.done-correct { color: var(--correct); }
+    .star-dot.done-wrong { color: var(--wrong); }
+
+    .badges {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .badge-cat {
+      background: var(--olive);
+      color: var(--cream);
+    }
+    .badge-level {
+      background: var(--gold);
+      color: #2b1d04;
+    }
+    .badge-level.expert {
+      background: var(--burgundy);
+      color: var(--cream);
+    }
+
+    .question-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(22px, 2.7vw, 31px);
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--ink);
+      margin-bottom: 26px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 720px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .card { padding: 26px 20px; }
+    }
+
+    .opt-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      background: var(--crimson);
+      color: var(--cream);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+      box-shadow: 0 6px 14px rgba(110, 35, 33, 0.25);
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: #a42b28;
+      transform: translateY(-2px);
+    }
+    .opt-btn:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--cream);
+      color: var(--crimson);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .opt-btn.correct {
+      background: var(--correct) !important;
+      border-color: #d7f2dc;
+      transform: scale(1.02);
+    }
+    .opt-btn.correct .opt-letter {
+      color: var(--correct);
+    }
+    .opt-btn.wrong {
+      background: #5c1917 !important;
+      border-color: #ff9c98;
+      opacity: 0.78;
+    }
+    .opt-btn.dimmed {
+      opacity: 0.48;
+    }
+
+    .note-box {
+      position: relative;
+      background: var(--kraft);
+      color: var(--ink);
+      padding: 20px 24px;
+      border-radius: 6px;
+      transform: rotate(-0.8deg);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      margin-bottom: 24px;
+      border: 1px dashed rgba(92, 62, 34, 0.45);
+      display: none;
+    }
+    .note-box.show { display: block; }
+    .pin {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f5d27a, #b3801e);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+    }
+    .note-title {
+      font-family: 'Caveat', cursive;
+      font-size: 26px;
+      color: var(--burgundy-dark);
+      margin-bottom: 4px;
+    }
+    .note-text {
+      font-size: 16px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hint {
+      font-size: 13px;
+      color: #6f584f;
+      font-weight: 600;
+    }
+
+    .score-big {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(54px, 8vw, 84px);
+      color: var(--crimson);
+      line-height: 1;
+      margin: 8px 0;
+    }
+    .rank-badge {
+      font-family: 'Caveat', cursive;
+      font-size: 38px;
+      color: var(--pine);
+      margin-bottom: 18px;
+    }
+    .breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 22px 0 28px;
+    }
+    .bk-item {
+      background: #fffdf7;
+      border: 1px solid rgba(143, 35, 33, 0.25);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .bk-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 17px;
+      color: var(--burgundy);
+      text-transform: uppercase;
+    }
+    .bk-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--pine);
+      margin-top: 2px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="card">
+    <div class="corner-snow corner-tl">❄</div>
+    <div class="corner-snow corner-tr">❄</div>
+    <div class="corner-snow corner-bl">❄</div>
+    <div class="corner-snow corner-br">❄</div>
+
+    <div class="top-bar">
+      <div class="stars-row" id="progress-stars"></div>
+      <button class="sound-btn" id="sound-toggle" type="button">🔊 Sound: On</button>
+    </div>
+
+    <!-- START SCREEN -->
+    <section id="start-screen" class="center">
+      <div class="ornaments">
+        <span class="ornament">🎄</span>
+        <span class="ornament">🎁</span>
+        <span class="ornament">🔔</span>
+        <span class="ornament">⛄</span>
+      </div>
+      <div class="script-accent">New Year &amp; Christmas English Quiz</div>
+      <h1 class="title">Holiday Pop-Culture<br>&amp; Wordplay</h1>
+      <p class="subtitle">
+        40 questions across 4 difficulty tiers. Pick a level for your class and use keys
+        <strong>1–4 / A–D</strong> to answer and <strong>Enter / Space</strong> for the next question.
+      </p>
+
+      <div class="mode-grid" id="mode-grid">
+        <button class="mode-btn selected" data-mode="easy" type="button">
+          Easy <span>10 warm-up questions</span>
+        </button>
+        <button class="mode-btn" data-mode="medium" type="button">
+          Medium <span>10 pop-culture questions</span>
+        </button>
+        <button class="mode-btn" data-mode="hard" type="button">
+          Hard <span>10 idioms &amp; trivia</span>
+        </button>
+        <button class="mode-btn expert" data-mode="expert" type="button">
+          Expert (Niche) <span>10 ultra-hard facts</span>
+        </button>
+        <button class="mode-btn" data-mode="mix" type="button">
+          All Levels Mix <span>All 40 questions!</span>
+        </button>
+      </div>
+
+      <button class="pill-btn" id="start-btn" type="button">Start Quiz</button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-screen" class="hidden">
+      <div class="badges">
+        <span class="badge badge-cat" id="q-category">Category</span>
+        <span class="badge badge-level" id="q-level">Level</span>
+        <span style="margin-left:auto; font-weight:700; color:var(--burgundy);" id="q-counter">1 / 10</span>
+      </div>
+
+      <h2 class="question-text" id="q-text">Question text goes here</h2>
+
+      <div class="options-grid" id="options-grid"></div>
+
+      <div class="note-box" id="note-box">
+        <div class="pin"></div>
+        <div class="note-title">Fun Fact / Word Note</div>
+        <div class="note-text" id="note-text"></div>
+      </div>
+
+      <div class="footer-row">
+        <div class="hint">Keys: 1–4 or A–D to answer • Enter / Space for next</div>
+        <button class="pill-btn hidden" id="next-btn" type="button">Next Question →</button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="result-screen" class="center hidden">
+      <div class="script-accent">Quiz Complete!</div>
+      <div class="score-big" id="final-score">0 / 10</div>
+      <div id="final-percent" style="font-size:20px; font-weight:700; color:var(--olive);">0% accuracy</div>
+      <div class="rank-badge" id="final-rank">Holiday Legend!</div>
+
+      <div class="breakdown hidden" id="mix-breakdown"></div>
+
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+        <button class="pill-btn" id="replay-btn" type="button">Play Again</button>
+        <button class="pill-btn secondary" id="change-level-btn" type="button">Change Level</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      // EASY (10)
+      {
+        level: 'easy', levelLabel: 'Easy', category: 'Classic Movies',
+        q: "In the iconic movie 'Home Alone', where is Kevin's family flying to when they accidentally leave him behind?",
+        options: ["London", "Paris", "Rome", "Madrid"], answer: 1,
+        note: "In the first movie they fly to Paris; in Home Alone 2, they head to Florida while Kevin ends up in New York."
+      },
+      {
+        level: 'easy', levelLabel: 'Easy', category: 'Song Lyrics',
+        q: "Complete the line from Mariah Carey's 'All I Want for Christmas Is You': "I don't care about the presents..."",
+        options: ["...under the snow", "...underneath the Christmas tree", "...next to the fireplace", "...wrapped up for me"], answer: 1,
+        note: "Underneath is a slightly more poetic and emphatic way to say under."
+      },
+      {
+        level: 'easy', levelLabel: 'Easy', category: 'Holidays',
+        q: "Which famous reindeer has a glowing red nose?",
+        options: ["Dasher", "Blitzen", "Rudolph", "Comet"], answer: 2,
+        note: "Rudolph wasn't part of the original 1823 poem 'A Visit from St. Nicholas' — he was added over a century later!"
+      },
+      {
+        level: 'easy', levelLabel: 'Easy', category: 'Movies',
+        q: "What is the name of the green creature who tries to steal Christmas from Whoville?",
+        options: ["The Grinch", "Jack Skellington", "Scrooge", "Buddy"], answer: 0,
+        note: "Dr. Seuss created the Grinch in 1957 to poke fun at the commercialization of Christmas."
+      },
+      {
+        level: 'easy', levelLabel: 'Easy', category: 'Traditions',
+        q: "In English, what do people usually hang by the fireplace for Santa to fill with small gifts?",
+        options: ["Scarves", "Stockings", "Mittens", "Boots"], answer: 1,
+        note: "In American English, a Christmas stocking is the giant decorative sock hung on the mantelpiece."
+      },
+      {
+        level: 'easy', levelLabel: 'Easy', category: 'Vocabulary',
+        q: "What do you call the round decoration made of pine branches that people hang on their front door?",
+        options: ["Garland", "Tinsel", "Wreath", "Ornament"], answer: 2,
+        note: "Pronounced /riːθ/ — the 'w' is completely silent!"
+      },
+      {
+        level: 'easy', levelLabel: 'Easy', category: 'Food & Drink',
+        q: "Which spicy sweet cookie is often baked in the shape of a little person?",
+        options: ["Shortbread", "Gingerbread man", "Sugar cookie", "Macaron"], answer: 1,
+        note: "Queen Elizabeth I of England is often credited with popularizing gingerbread figures in the 16th century."
+      },
+      {
+        level: 'easy', levelLabel: 'Easy', category: 'Music',
+        q: "Finish the lyric: 'Last Christmas, I gave you my heart, but the very next day...'",
+        options: ["...you threw it away", "...you gave it away", "...I started to cry", "...you said goodbye"], answer: 1,
+        note: "George Michael wrote and produced Wham!'s 'Last Christmas' in 1984 while visiting his parents."
+      },
+      {
+        level: 'easy', levelLabel: 'Easy', category: 'Movies',
+        q: "In the movie 'Frozen', what is the name of the talking snowman who loves summer?",
+        options: ["Sven", "Olaf", "Kristoff", "Hans"], answer: 1,
+        note: "Olaf's name sounds a bit like 'Oh, laugh!' in English."
+      },
+      {
+        level: 'easy', levelLabel: 'Easy', category: 'New Year',
+        q: "What is a promise you make to yourself to improve your life starting on January 1st?",
+        options: ["New Year's resolution", "New Year's wish", "Holiday pledge", "Winter goal"], answer: 0,
+        note: "Common examples include 'to read more books' or 'to procrastinate less'."
+      },
+
+      // MEDIUM (10)
+      {
+        level: 'medium', levelLabel: 'Medium', category: 'Holiday Idioms',
+        q: "If someone says, 'You're really snowed under!', what do they mean?",
+        options: ["You are freezing cold", "You are wearing too many layers", "You have way too much work to do", "You are sleeping very deeply"], answer: 2,
+        note: "Super useful idiom for school: "I'm completely snowed under with homework.""
+      },
+      {
+        level: 'medium', levelLabel: 'Medium', category: 'Movie Quotes',
+        q: "Who says: "Maybe Christmas doesn't come from a store. Maybe Christmas, perhaps, means a little bit more"?",
+        options: ["Jack Skellington", "Kevin McCallister", "The Grinch", "Buddy the Elf"], answer: 2,
+        note: "From Dr. Seuss's 'How the Grinch Stole Christmas!' and its famous movie adaptations."
+      },
+      {
+        level: 'medium', levelLabel: 'Medium', category: 'New Year Traditions',
+        q: "What does the Scottish song title 'Auld Lang Syne' literally mean in modern English?",
+        options: ["Happy New Year", "Old long since (times gone by)", "Let's dance all night", "Cheers to the future"], answer: 1,
+        note: "It's about remembering old friends and good times from the past year."
+      },
+      {
+        level: 'medium', levelLabel: 'Medium', category: 'UK vs US',
+        q: "In the UK, people celebrate Boxing Day right after Christmas. When is Boxing Day?",
+        options: ["December 24", "December 25", "December 26", "December 31"], answer: 2,
+        note: "It comes from the tradition of giving 'Christmas boxes' (gifts/money) to workers and people in need."
+      },
+      {
+        level: 'medium', levelLabel: 'Medium', category: 'Winter Idioms',
+        q: "If a friend is 'walking on thin ice', what are you warning them about?",
+        options: ["The weather is too cold", "They are in a risky situation and close to trouble", "They are good at figure skating", "They made a great decision"], answer: 1,
+        note: "Just like stepping on frozen water that might crack, one wrong move could cause trouble!"
+      },
+      {
+        level: 'medium', levelLabel: 'Medium', category: 'Pop-Culture Trivia',
+        q: "Which famous holiday song was originally written for Thanksgiving, NOT Christmas?",
+        options: ["Jingle Bells", "Last Christmas", "Let It Snow!", "Santa Claus Is Comin' to Town"], answer: 0,
+        note: "Written in 1857 under the title 'One Horse Open Sleigh', it doesn't mention Christmas at all."
+      },
+      {
+        level: 'medium', levelLabel: 'Medium', category: 'Literature',
+        q: "In Charles Dickens' 'A Christmas Carol', how many ghosts visit Ebenezer Scrooge in total (including Jacob Marley)?",
+        options: ["Two", "Three", "Four", "Five"], answer: 2,
+        note: "Jacob Marley plus the Ghosts of Christmas Past, Present, and Yet to Come."
+      },
+      {
+        level: 'medium', levelLabel: 'Medium', category: 'Movie Trivia',
+        q: "In 'Die Hard' (famously debated as a Christmas movie), what is the name of the skyscraper where the story happens?",
+        options: ["Nakatomi Plaza", "Stark Tower", "Empire Building", "Winter Plaza"], answer: 0,
+        note: "It's a Christmas office party gone terribly wrong on December 24."
+      },
+      {
+        level: 'medium', levelLabel: 'Medium', category: 'Wordplay',
+        q: "What does the festive expression 'cold turkey' mean?",
+        options: ["Eating leftover holiday dinner", "Suddenly and completely stopping a habit", "Feeling annoyed at a party", "Giving a boring gift"], answer: 1,
+        note: "Example: "He quit drinking coffee cold turkey.""
+      },
+      {
+        level: 'medium', levelLabel: 'Medium', category: 'Traditions',
+        q: "In New York City's Times Square, what drops at midnight on New Year's Eve?",
+        options: ["A giant golden clock", "A crystal ball", "A neon apple", "A snow globe"], answer: 1,
+        note: "The Times Square Ball drop has been a tradition since 1907!"
+      },
+
+      // HARD (10)
+      {
+        level: 'hard', levelLabel: 'Hard', category: 'Idioms',
+        q: "If someone gives you 'the cold shoulder', what are they doing?",
+        options: ["Sharing their winter coat", "Deliberately ignoring or being unfriendly to you", "Offering you a cold drink", "Praising your hard work"], answer: 1,
+        note: "Historically, this phrase became popular in the early 19th century (often linked to Sir Walter Scott)."
+      },
+      {
+        level: 'hard', levelLabel: 'Hard', category: 'Wordplay',
+        q: "In the phrase 'Xmas', what does the letter 'X' actually stand for?",
+        options: ["A cross", "The unknown date of birth", "The Greek letter Chi (first letter of Christos)", "A Roman numeral for ten"], answer: 2,
+        note: "So 'Xmas' isn't a modern lazy abbreviation — it has been used in English since the 1500s!"
+      },
+      {
+        level: 'hard', levelLabel: 'Hard', category: 'Music History',
+        q: "Which holiday hit holds the record as the best-selling physical single of all time?",
+        options: ["All I Want for Christmas Is You", "White Christmas (Bing Crosby)", "Last Christmas", "Happy Xmas (War Is Over)"], answer: 1,
+        note: "Bing Crosby's 1942 recording has sold an estimated 50 million physical copies worldwide."
+      },
+      {
+        level: 'hard', levelLabel: 'Hard', category: 'Literature',
+        q: "Which famous author wrote the 1823 poem that popularized the names of Santa's eight reindeer?",
+        options: ["Charles Dickens", "Clement Clarke Moore", "O. Henry", "Washington Irving"], answer: 1,
+        note: "The poem 'A Visit from St. Nicholas' starts with 'Twas the night before Christmas...'"
+      },
+      {
+        level: 'hard', levelLabel: 'Hard', category: 'Idioms',
+        q: "What does the idiom 'to break the ice' mean in English?",
+        options: ["To start a big argument", "To do or say something to relieve tension and start conversation", "To ruin a holiday surprise", "To win a competition"], answer: 1,
+        note: "A game like this quiz is a classic 'icebreaker'!"
+      },
+      {
+        level: 'hard', levelLabel: 'Hard', category: 'Movies',
+        q: "In 'The Nightmare Before Christmas', which holiday town does Jack Skellington accidentally discover?",
+        options: ["Easter Town", "Christmas Town", "Thanksgiving Town", "New Year Town"], answer: 1,
+        note: "He falls through a tree-shaped portal in the Hinterlands."
+      },
+      {
+        level: 'hard', levelLabel: 'Hard', category: 'Wordplay',
+        q: "If a person is described as a 'Scrooge', what are they like?",
+        options: ["Very cheerful and generous", "Miserly and grumpy about spending money", "Always late to parties", "Obsessed with winter sports"], answer: 1,
+        note: "Named after Ebenezer Scrooge from Charles Dickens' 'A Christmas Carol'."
+      },
+      {
+        level: 'hard', levelLabel: 'Hard', category: 'Pop Culture',
+        q: "Which beverage company's 1930s ad campaign helped cement the modern image of Santa as a jolly man in red and white?",
+        options: ["Pepsi", "Coca-Cola", "Dr Pepper", "Fanta"], answer: 1,
+        note: "Artist Haddon Sundblom painted Santa for Coca-Cola starting in 1931 — though Santa had worn red before that too."
+      },
+      {
+        level: 'hard', levelLabel: 'Hard', category: 'Vocabulary',
+        q: "What does the slightly old-fashioned holiday word 'tidings' mean (as in 'glad tidings')?",
+        options: ["Decorations", "News or information", "Warm drinks", "Winter storms"], answer: 1,
+        note: "You hear it in 'We Wish You a Merry Christmas': 'Good tidings we bring to you and your kin!'"
+      },
+      {
+        level: 'hard', levelLabel: 'Hard', category: 'Traditions',
+        q: "In Spain, how many grapes do people eat at midnight on New Year's Eve (one per bell chime)?",
+        options: ["Seven", "Ten", "Twelve", "Twenty-four"], answer: 2,
+        note: "Twelve grapes bring good luck for each of the twelve months of the coming year."
+      },
+
+      // EXPERT (NICHE) (10)
+      {
+        level: 'expert', levelLabel: 'Expert (Niche)', category: 'Etymology',
+        q: "What does the Old English origin of the word 'mistletoe' literally translate to?",
+        options: ["Kissing branch", "Dung twig", "Winter pearl", "Moon leaf"], answer: 1,
+        note: "From 'mistel' (dung) + 'tan' (twig), because mistletoe seeds spread via bird droppings on tree branches!"
+      },
+      {
+        level: 'expert', levelLabel: 'Expert (Niche)', category: 'Corporate Lore',
+        q: "In 1939, Robert L. May wrote the original 'Rudolph the Red-Nosed Reindeer' booklet as a free holiday giveaway for which department store?",
+        options: ["Macy's", "Sears", "Montgomery Ward", "Bloomingdale's"], answer: 2,
+        note: "They handed out 2.4 million copies in its very first year!"
+      },
+      {
+        level: 'expert', levelLabel: 'Expert (Niche)', category: 'Lyric Archaeology',
+        q: "In the original 'The Twelve Days of Christmas', the line wasn't 'four calling birds' — it was 'four colly birds'. What did 'colly' mean?",
+        options: ["Singing loudly", "Coal-black (blackbirds)", "Tiny and shy", "Frozen stiff"], answer: 1,
+        note: "Over time, people misheard the archaic word 'colly' (sooty/black) and turned it into 'calling'."
+      },
+      {
+        level: 'expert', levelLabel: 'Expert (Niche)', category: 'Etymology',
+        q: "The traditional festive word 'wassail' (spiced holiday drink / caroling) comes from the Old Norse greeting 'ves heill'. What did it mean?",
+        options: ["Be in good health", "Drink deeply", "Welcome winter", "Peace be upon you"], answer: 0,
+        note: "The traditional reply was 'drinc heill' (drink and be well)."
+      },
+      {
+        level: 'expert', levelLabel: 'Expert (Niche)', category: 'Scottish Lore',
+        q: "In Scotland's Hogmanay tradition of 'first-footing', the first person to cross your threshold after midnight traditionally brings symbolic gifts. Which item is NOT one of them?",
+        options: ["A lump of coal", "Shortbread", "Whisky", "A silver mirror"], answer: 3,
+        note: "Coal brings warmth, shortbread brings food, and whisky brings cheer — no mirror needed!"
+      },
+      {
+        level: 'expert', levelLabel: 'Expert (Niche)', category: 'Marketing History',
+        q: "Who spearheaded the 1974 marketing campaign that made eating KFC a beloved Christmas tradition in Japan?",
+        options: ["Harland Sanders", "Takeshi Okawara", "Akio Morita", "Masaru Ibuka"], answer: 1,
+        note: "Takeshi Okawara managed the first KFC in Japan and overheard expats missing Christmas turkey."
+      },
+      {
+        level: 'expert', levelLabel: 'Expert (Niche)', category: 'Classic Film',
+        q: "In 'It's a Wonderful Life', what is the name of the bleak alternate-timeline version of Bedford Falls where George Bailey was never born?",
+        options: ["Pottersville", "Gowerstown", "Baileyburg", "Clarenceville"], answer: 0,
+        note: "Named after the greedy banker Mr. Potter, showing how much one life matters."
+      },
+      {
+        level: 'expert', levelLabel: 'Expert (Niche)', category: 'Etymology',
+        q: "In the carol 'Deck the Halls', the verb 'deck' originally meant 'to cover' or 'decorate' and is closely related to which Dutch word?",
+        options: ["Dekken", "Dansen", "Donder", "Donker"], answer: 0,
+        note: "It's the same root that gave us the 'deck' of a ship (the covering over the hull)."
+      },
+      {
+        level: 'expert', levelLabel: 'Expert (Niche)', category: 'Music Lore',
+        q: "Who composed the famous 1941 carol 'The Little Drummer Boy' (originally titled 'Carol of the Drum')?",
+        options: ["Irving Berlin", "Katherine Kennicott Davis", "Mel Tormé", "Johnny Marks"], answer: 1,
+        note: "She was an American classical composer and music teacher who wrote it in Massachusetts."
+      },
+      {
+        level: 'expert', levelLabel: 'Expert (Niche)', category: 'Old English',
+        q: "The word 'Yule' (as in Yuletide) derives from the Old English 'geōl' and Old Norse 'jól'. Originally, what did it refer to?",
+        options: ["A midwinter festival lasting 12 days", "A ceremonial wooden mask", "A spiced winter wine", "The shortest night of autumn"], answer: 0,
+        note: "The 12-day pagan midwinter festival was later blended with Christmas traditions across Northern Europe."
+      }
+    ];
+
+    let selectedMode = 'easy';
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let soundOn = true;
+    let levelStats = {};
+
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const progressStars = document.getElementById('progress-stars');
+    const soundToggle = document.getElementById('sound-toggle');
+
+    function playTone(freq, duration, type = 'sine') {
+      if (!soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    soundToggle.addEventListener('click', () => {
+      soundOn = !soundOn;
+      soundToggle.textContent = soundOn ? '🔊 Sound: On' : '🔇 Sound: Off';
+    });
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedMode = btn.dataset.mode;
+      });
+    });
+
+    document.getElementById('start-btn').addEventListener('click', startQuiz);
+    document.getElementById('next-btn').addEventListener('click', nextQuestion);
+    document.getElementById('replay-btn').addEventListener('click', startQuiz);
+    document.getElementById('change-level-btn').addEventListener('click', () => {
+      resultScreen.classList.add('hidden');
+      quizScreen.classList.add('hidden');
+      startScreen.classList.remove('hidden');
+      progressStars.innerHTML = '';
+    });
+
+    function startQuiz() {
+      if (selectedMode === 'mix') {
+        currentQuestions = [...QUESTIONS];
+      } else {
+        currentQuestions = QUESTIONS.filter(q => q.level === selectedMode);
+      }
+      currentIndex = 0;
+      score = 0;
+      levelStats = {
+        easy: { c: 0, t: 0, label: 'Easy' },
+        medium: { c: 0, t: 0, label: 'Medium' },
+        hard: { c: 0, t: 0, label: 'Hard' },
+        expert: { c: 0, t: 0, label: 'Expert (Niche)' }
+      };
+
+      startScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+
+      renderStars();
+      showQuestion();
+    }
+
+    function renderStars() {
+      progressStars.innerHTML = '';
+      if (currentQuestions.length > 20) {
+        const label = document.createElement('span');
+        label.style.fontWeight = '700';
+        label.style.color = 'var(--burgundy)';
+        label.textContent = `Score: ${score} / ${currentQuestions.length}`;
+        progressStars.appendChild(label);
+        return;
+      }
+      currentQuestions.forEach((_, i) => {
+        const dot = document.createElement('span');
+        dot.className = 'star-dot';
+        dot.textContent = '★';
+        dot.id = `star-${i}`;
+        progressStars.appendChild(dot);
+      });
+    }
+
+    function showQuestion() {
+      answered = false;
+      const q = currentQuestions[currentIndex];
+      document.getElementById('q-category').textContent = q.category;
+      const lvlBadge = document.getElementById('q-level');
+      lvlBadge.textContent = q.levelLabel;
+      lvlBadge.className = 'badge badge-level' + (q.level === 'expert' ? ' expert' : '');
+      document.getElementById('q-counter').textContent = `${currentIndex + 1} / ${currentQuestions.length}`;
+      document.getElementById('q-text').textContent = q.q;
+
+      const noteBox = document.getElementById('note-box');
+      noteBox.classList.remove('show');
+      document.getElementById('next-btn').classList.add('hidden');
+
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.dataset.index = i;
+        btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
+        btn.addEventListener('click', () => selectOption(i));
+        grid.appendChild(btn);
+      });
+
+      document.querySelectorAll('.star-dot').forEach((s, i) => {
+        s.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    function selectOption(index) {
+      if (answered) return;
+      answered = true;
+
+      const q = currentQuestions[currentIndex];
+      const isCorrect = index === q.answer;
+      levelStats[q.level].t += 1;
+      if (isCorrect) {
+        score += 1;
+        levelStats[q.level].c += 1;
+        playTone(587.33, 0.14);
+        setTimeout(() => playTone(880, 0.22), 100);
+      } else {
+        playTone(220, 0.24, 'triangle');
+      }
+
+      const buttons = document.querySelectorAll('.opt-btn');
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.answer) btn.classList.add('correct');
+        else if (i === index) btn.classList.add('wrong');
+        else btn.classList.add('dimmed');
+      });
+
+      const star = document.getElementById(`star-${currentIndex}`);
+      if (star) {
+        star.classList.remove('active');
+        star.classList.add(isCorrect ? 'done-correct' : 'done-wrong');
+      } else {
+        renderStars();
+      }
+
+      document.getElementById('note-text').textContent = q.note;
+      document.getElementById('note-box').classList.add('show');
+
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.textContent = currentIndex === currentQuestions.length - 1 ? 'See Results →' : 'Next Question →';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex += 1;
+        showQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.remove('hidden');
+
+      const total = currentQuestions.length;
+      const pct = Math.round((score / total) * 100);
+      document.getElementById('final-score').textContent = `${score} / ${total}`;
+      document.getElementById('final-percent').textContent = `${pct}% accuracy`;
+
+      let rank = 'Keep Practicing, Elf!';
+      if (pct >= 90) rank = 'Grand Master of Holiday Trivia!';
+      else if (pct >= 75) rank = 'Santa’s Top Scholar!';
+      else if (pct >= 50) rank = 'Festive Pop-Culture Pro!';
+      document.getElementById('final-rank').textContent = rank;
+
+      const bk = document.getElementById('mix-breakdown');
+      if (selectedMode === 'mix') {
+        bk.classList.remove('hidden');
+        bk.innerHTML = ['easy', 'medium', 'hard', 'expert'].map(k => `
+          <div class="bk-item">
+            <div class="bk-label">${levelStats[k].label}</div>
+            <div class="bk-val">${levelStats[k].c} / ${levelStats[k].t}</div>
+          </div>
+        `).join('');
+      } else {
+        bk.classList.add('hidden');
+      }
+
+      launchConfetti();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (quizScreen.classList.contains('hidden')) return;
+      const key = e.key.toLowerCase();
+      if (!answered) {
+        const map = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3 };
+        if (key in map) selectOption(map[key]);
+      } else if (key === 'enter' || key === ' ') {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Snowfall animation
+    const snowCanvas = document.getElementById('snow-canvas');
+    const sCtx = snowCanvas.getContext('2d');
+    let flakes = [];
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      flakes = Array.from({ length: 65 }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: Math.random() * 2.8 + 1.2,
+        d: Math.random() * 1 + 0.4
+      }));
+    }
+    window.addEventListener('resize', resizeSnow);
+    resizeSnow();
+    function drawSnow() {
+      sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      sCtx.fillStyle = 'rgba(248, 243, 230, 0.72)';
+      sCtx.beginPath();
+      flakes.forEach(f => {
+        sCtx.moveTo(f.x, f.y);
+        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        f.y += f.d;
+        f.x += Math.sin(f.y * 0.01) * 0.4;
+        if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      });
+      sCtx.fill();
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+
+    // Confetti animation
+    const confCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confCanvas.getContext('2d');
+    let pieces = [];
+    function launchConfetti() {
+      confCanvas.width = window.innerWidth;
+      confCanvas.height = window.innerHeight;
+      const colors = ['#d4a34a', '#8f2321', '#1d4a2f', '#f8f3e6', '#4c5a37'];
+      pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * confCanvas.width,
+        y: Math.random() * -confCanvas.height * 0.4,
+        w: Math.random() * 10 + 5,
+        h: Math.random() * 6 + 4,
+        vy: Math.random() * 4 + 2,
+        vx: (Math.random() - 0.5) * 2.5,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let frames = 0;
+      function anim() {
+        cCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(p.x, p.y, p.w, p.h);
+        });
+        frames++;
+        if (frames < 180) requestAnimationFrame(anim);
+        else cCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+      }
+      anim();
+    }
+  </script>
+</body>
+</html>
